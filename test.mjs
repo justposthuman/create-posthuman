@@ -207,6 +207,14 @@ const acctFile = AR.writeAccounts([
   { account_id: 5, account: "Bluesky shop.bsky.social", setup: "not yet" },
 ], { url: "https://example.test" });
 const accts = AR.parseAccounts(acctFile);
+{
+  // "Is this you, or a brand?": the briefing's this_is is kept, read back, and tells a personal account apart
+  const md = AR.writeAccounts([{ account_id: 6, account: "X @me", setup: { this_is: "the user themself (personal)", sounds: "casual" } }, { account_id: 7, account: "X @shop", setup: { this_is: "a brand" } }]);
+  const back = AR.parseAccounts(md);
+  ok(md.includes("- this is: the user themself (personal)") && AR.isPersonal(back[0].setup) && !AR.isPersonal(back[1].setup) && !AR.isPersonal(null), "accounts: personal or brand, written and read back");
+  const guide = fs.readFileSync(path.join(dir, "AGENTS.md"), "utf8");
+  ok(/Their own account, or a brand's/.test(guide) && /as `story`/.test(guide) && fs.readFileSync(path.join(dir, "posts/_template.md"), "utf8").includes("# Their words"), "AGENTS.md: talk first on their own account, words go in # Their words and out as story");
+}
 ok(accts.length === 3 && accts[0].account_id === 3 && accts[0].setup.never.join("|") === "hashtags|naming my day job, Acme" && accts[0].setup.like_this === "One line that's so me" && accts[2].setup === null, "accounts: the briefing's setups written and read back (no's kept whole, not yet = none)");
 // X Premium: the briefing's max_characters is kept as "- longest post:" and the length check uses it
 {

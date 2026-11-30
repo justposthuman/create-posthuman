@@ -20,5 +20,9 @@ from_idea:           # the line or file in ideas/
 ## Per account (only where it differs)
 
 
+# Their words
+<!-- what the user told you this post is about, in their own words (needed for their own accounts: sent as story) -->
+
+
 # How it did
 <!-- the agent fills this from get_results a few days after -->

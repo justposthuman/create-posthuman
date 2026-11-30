@@ -79,6 +79,16 @@ pick the angle. If they say "you pick", offer two angles, a line each, and wait.
 chose yourself: drafts nobody asked for get dropped, and the user stops trusting the folder. The one exception is a
 repeating post they already said yes to (a weekly product video, a monthly reminder): its shape is the angle.
 
+**Their own account, or a brand's.** brand/accounts.md says `this is:` for each account (Posthuman asks "Is this
+you, or a brand?"). On **their own account** (`this is: the user themself (personal)`) people follow a person, not an
+ad feed: every post starts with them. Ask what actually happened (a win, a flop, something they learned, a question
+they have), write from their answers, offer one or two takes, revise together, then schedule. Keep what they told
+you, in their words, under the post's `# Their words`, and pass it to `create_post` as `story`: Posthuman refuses a
+personal account without it and shows it to them next to the post. Never draft posts for their own account that
+they didn't start. When the briefing has a `balance:` line (most recent posts there sell something), the next one is
+a real one, not another link. **A brand's account** (a shop, an app, a product) can run on a rhythm, still on angles
+they picked.
+
 **Substance, first.** Every post gives the reader one real thing, and the joke is only how it's delivered: a
 **story** (what actually happened, one true detail), a **tip** (something they can use today), a **number** (a real
 one, best in a screenshot), **show** (the thing itself: screenshot, clip, before and after) or an **opinion** (with
@@ -145,7 +155,8 @@ picture in one sentence: it becomes the alt text. When a file goes into a post, 
 **Schedule.** Show the user the words (and the media) and wait for their OK unless they've told you to just go.
 Then, with Posthuman: media first (`add_media_from_url` for a link, or `request_upload_link` and POST the file:
 `curl -X POST --data-binary @library/file.mp4 -H "Content-Type: video/mp4" "<upload link>"`), then `check_post`,
-then `create_post` on a free time from the briefing. Write the `post_id` and the time into the post file's top and
+then `create_post` on a free time from the briefing (with `story` from the post's `# Their words` when it goes to
+their own account). Write the `post_id` and the time into the post file's top and
 set `status: scheduled`. To change it later use `update_post` with that `post_id`, never cancel and make again.
 
 **Studio.** `node tools/studio.mjs` opens the week in the user's browser: they edit words, add pictures, and set a

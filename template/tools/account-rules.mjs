@@ -5,6 +5,7 @@
 //
 //   ## X @mybrand
 //   - account_id: 12
+//   - this is: the user themself (personal)   (or "a brand": see isPersonal)
 //   - who reads it: indie devs and people building on the side
 //   - sounds: short and dry, a punchline at the end
 //   - what goes here: its own posts, written for here
@@ -14,7 +15,10 @@
 //   - posts so far: 46        (how many past posts Posthuman has for it; 0 = a brand-new account, see introFor)
 //   - longest post: 25000     (only when this account takes more than its platform usually does: X with Premium)
 
-const KEYS = { account_id: "account_id", "posts so far": "posts", "longest post": "max", "who reads it": "who_reads_it", sounds: "sounds", "what goes here": "what_goes_here", "how often": "how_often", never: "never", "like this": "like_this" };
+const KEYS = { "this is": "this_is", account_id: "account_id", "posts so far": "posts", "longest post": "max", "who reads it": "who_reads_it", sounds: "sounds", "what goes here": "what_goes_here", "how often": "how_often", never: "never", "like this": "like_this" };
+
+/** The user's own account (Posthuman: "Is this you, or a brand?" → me), where every post starts from their words. */
+export const isPersonal = (setup) => /personal|themself|^me\b/i.test(String(setup?.this_is ?? ""));
 
 export function parseAccounts(text = "") {
   const out = [];
@@ -58,6 +62,7 @@ export function writeAccounts(accounts, { url = "", now = new Date() } = {}) {
       Number(a.max_characters ?? a.max) > 0 ? `- longest post: ${Number(a.max_characters ?? a.max)}` : "",
       ...(s
         ? [
+            s.this_is && `- this is: ${line(s.this_is)}`,
             s.who_reads_it && `- who reads it: ${line(s.who_reads_it)}`,
             s.sounds && `- sounds: ${line(s.sounds)}`,
             s.what_goes_here && `- what goes here: ${line(s.what_goes_here)}`,
